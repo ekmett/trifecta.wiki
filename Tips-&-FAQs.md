@@ -12,6 +12,16 @@
 - Parsing `integer`, `double` or `scientific` floating point literal needs the ability to parse the tokens. The typeclass for this is `TokenParsing`, which is found at [`Text.Parser.Token`](http://hackage.haskell.org/package/parsers/docs/Text-Parser-Token.html)
 - One of the high magic parser is [`buildExpressionParser`](http://hackage.haskell.org/package/parsers/docs/Text-Parser-Expression.html#v:buildExpressionParser); as the name suggests, it generates parser for expressions with infix, prefix and postfix operators with precedence.
 
+
+## How do I parse and display source code positions?
+
+These functions are useful especially if your language system would like to print out source code information after the parsing stage. For example, if your language has type errors.
+
+- [rend](http://hackage.haskell.org/package/trifecta/docs/Text-Trifecta-Combinators.html#v:rend) gives the information for the current line. This is of type `Rendering` .
+- [position](http://hackage.haskell.org/package/trifecta/docs/Text-Trifecta-Combinators.html#v:position) gives the current position as value of type `Delta` .
+- You can point to a specific position in the line by using [`addCaret`](http://hackage.haskell.org/package/trifecta-1.5.2/docs/Text-Trifecta-Rendering.html#v:addCaret) `:: Delta -> Rendering -> Rendering` .
+- `Rendering` is an instance of [Pretty](http://hackage.haskell.org/package/ansi-wl-pprint/docs/Text-PrettyPrint-ANSI-Leijen.html#t:Pretty), so you can use the library `ansi-wl-pprint` to pretty-print your source code positions in multi-lined, colorful way.
+
 #Common Problems
 
 ## Why do I get an unhelpful `error: unspecified error` ?
