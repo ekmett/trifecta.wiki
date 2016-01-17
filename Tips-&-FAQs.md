@@ -14,3 +14,35 @@
 
 #Common Problems
 
+## Why do I get an unhelpful `error: unspecified error` ?
+
+This is because some of the combinators cannot create appropriate string error message from its arguments. For example:
+
+```
+var = some $ satisfy isAlphaNum
+num = some $ satisfy isDigit
+program =  var >>  num >>  return ()
+main = parseTest program "foo!"
+```
+produces
+```
+(interactive):1:4: error: unspecified error
+foo!<EOF> 
+   ^
+```
+
+The unspecified error is because, `satisfy` cannot produce message from `Char -> Bool` .
+
+If we change the above program
+```
+var = some $ (satisfy isAlphaNum <?> "alphanums")
+num = some $ (satisfy isDigit <?> "digits")
+program = var >> num >>  return ()
+main = parseTest program "foo!"
+```
+we get useful messages.
+```      
+(interactive):1:4: error: expected: alphanums, digits
+foo!<EOF> 
+   ^      
+```
