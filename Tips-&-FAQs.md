@@ -3,7 +3,7 @@
 ## Where can I find documentations/manuals for trifecta?
 
 - The official haddock is a good start : https://www.stackage.org/package/trifecta
-- Most parser-combinators applies generally to any parser that satisfies certain parser-typeclasses. These are found in https://www.stackage.org/package/parsers
+- Most parser combinators are not `trifecta`-specific. They apply to any parsers that satisfies certain parser typeclasses. Such combinators are found in https://www.stackage.org/package/parsers .
 
 ## Where can I find function xxx from `parsec` ?
 
