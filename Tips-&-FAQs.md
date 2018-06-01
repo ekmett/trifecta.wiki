@@ -1,4 +1,4 @@
-#Getting Started
+# Getting Started
 
 ## Where can I find documentations/manuals for trifecta?
 
@@ -22,7 +22,7 @@ These functions are useful especially if your language system would like to prin
 - You can point to a specific position in the line by using [`addCaret`](http://hackage.haskell.org/package/trifecta-1.5.2/docs/Text-Trifecta-Rendering.html#v:addCaret) `:: Delta -> Rendering -> Rendering` .
 - `Rendering` is an instance of [Pretty](http://hackage.haskell.org/package/ansi-wl-pprint/docs/Text-PrettyPrint-ANSI-Leijen.html#t:Pretty), so you can use the library `ansi-wl-pprint` to pretty-print your source code positions in multi-lined, colorful way.
 
-#Common Problems
+# Common Problems
 
 ## Why do I get an unhelpful `error: unspecified error` ?
 
